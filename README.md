@@ -1,12 +1,7 @@
-- 👋 Hi, I’m @Sujal890-lang
-- 👀 I’m interested in ...
-- 🌱 I’m currently learning ...
-- 💞️ I’m looking to collaborate on ...
-- 📫 How to reach me ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
-
-<!---
-Sujal890-lang/Sujal890-lang is a ✨ special ✨ repository because its `README.md` (this file) appears on your GitHub profile.
-You can click the Preview link to take a look at your changes.
---->
+* 👋 Hi, I'm @Sujal890-lang
+* 🚀 Aspiring Data Analyst & AI Enthusiast
+* 📈 Building projects with Power BI, SQL, Python & Excel
+* 🌱 Currently exploring Machine Learning and AI-powered Analytics
+* 🤝 Open to internships, collaborations, and open-source projects
+* 📫 Reach me on LinkedIn:http://www.linkedin.com/in/sujal-mahto-652724302
+* ⚡ Fun fact: Every dataset has a story—I'm passionate about finding it.
