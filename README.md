@@ -31,15 +31,6 @@ Machine learning model using Python, Pandas and Scikit-learn to predict used-car
 ### 🍔 Swiggy Analytics Dashboard
 Interactive analytics dashboard using Python, Chart.js and Three.js.
 
-## 📈 GitHub Stats
-
-```md
-![GitHub Stats](https://github-readme-stats.vercel.app/api?username=Sujal890-lang&show_icons=true&theme=tokyonight)
-
-![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=Sujal890-lang&layout=compact&theme=tokyonight)
-
-![GitHub Streak](https://streak-stats.demolab.com?user=Sujal890-lang&theme=tokyonight)
-```
 
 ## 🏆 Certifications
 - Deloitte Data Analytics Job Simulation
