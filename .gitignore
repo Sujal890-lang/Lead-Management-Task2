@@ -1,0 +1,8 @@
+node_modules
+npm-debug.log
+database.sqlite
+.env
+.DS_Store
+*.log
+*.sqlite
+C:\Users\91821\.gemini\antigravity-ide\brain

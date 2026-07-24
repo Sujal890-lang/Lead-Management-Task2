@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HeroLeads - Premium Lead Management Platform</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- MAIN APP WRAPPER -->
+    <div id="app">
+
+        <!-- ================= PUBLIC SECTION ================= -->
+        <section id="public-section" class="app-section">
+            <header class="public-header animate-fade-in">
+                <div class="logo">
+                    <i class="fa-solid fa-rocket gradient-icon"></i>
+                    <span>HeroLeads</span>
+                </div>
+                <button id="btn-goto-login" class="btn btn-secondary">
+                    <i class="fa-solid fa-right-to-bracket"></i> Team Portal
+                </button>
+            </header>
+
+            <main class="public-container">
+                <div class="hero-left animate-slide-left">
+                    <span class="badge badge-accent">Interactive Platform</span>
+                    <h1>Scale your sales with <span class="gradient-text">HeroLeads</span></h1>
+                    <p class="hero-desc">Submit your details to connect with our elite sales engineering team. We typically respond within 15 minutes to schedule an architecture deep-dive.</p>
+                    
+                    <div class="features-grid">
+                        <div class="feature-item">
+                            <i class="fa-solid fa-bolt"></i>
+                            <div>
+                                <h4>Instant Routing</h4>
+                                <p>Leads are automatically parsed and instantly notified to account managers.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <div>
+                                <h4>Bank-grade Security</h4>
+                                <p>All data is encrypted in transit and at rest with strict access logs.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-right animate-slide-right">
+                    <div class="card glass-card lead-form-card">
+                        <h3>Connect with Us</h3>
+                        <p class="card-subtitle">Fill out the form below and start your journey.</p>
+                        
+                        <form id="public-lead-form">
+                            <div class="form-group">
+                                <label for="capture-name">Full Name <span class="req">*</span></label>
+                                <div class="input-wrapper">
+                                    <i class="fa-regular fa-user"></i>
+                                    <input type="text" id="capture-name" placeholder="John Doe" required autocomplete="name">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="capture-email">Email Address <span class="req">*</span></label>
+                                <div class="input-wrapper">
+                                    <i class="fa-regular fa-envelope"></i>
+                                    <input type="email" id="capture-email" placeholder="john@company.com" required autocomplete="email">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="capture-phone">Phone Number</label>
+                                    <div class="input-wrapper">
+                                        <i class="fa-solid fa-phone"></i>
+                                        <input type="tel" id="capture-phone" placeholder="+1 (555) 000-0000">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="capture-company">Company</label>
+                                    <div class="input-wrapper">
+                                        <i class="fa-regular fa-building"></i>
+                                        <input type="text" id="capture-company" placeholder="Acme Corp">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="capture-notes">Brief Project Description / Notes</label>
+                                <textarea id="capture-notes" placeholder="Tell us about your project or what you are looking for..." rows="3"></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-block">
+                                <span>Submit Request</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </main>
+        </section>
+
+        <!-- ================= LOGIN SECTION ================= -->
+        <section id="login-section" class="app-section hidden">
+            <div class="login-container animate-scale-up">
+                <button id="btn-back-to-form" class="btn-back">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Lead Form
+                </button>
+                <div class="card glass-card login-card">
+                    <div class="login-header">
+                        <div class="logo">
+                            <i class="fa-solid fa-rocket gradient-icon"></i>
+                            <span>HeroLeads</span>
+                        </div>
+                        <h2>Team Access Portal</h2>
+                        <p>Enter your sales credentials to access the pipelines.</p>
+                    </div>
+                    
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="login-username">Username</label>
+                            <div class="input-wrapper">
+                                <i class="fa-regular fa-user"></i>
+                                <input type="text" id="login-username" placeholder="Enter username" required autocomplete="username">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <div class="input-wrapper">
+                                <i class="fa-solid fa-lock"></i>
+                                <input type="password" id="login-password" placeholder="Enter password" required autocomplete="current-password">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <span>Authenticate</span>
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </button>
+                    </form>
+
+                    <div class="login-helper">
+                        <p><strong>Demo Access:</strong></p>
+                        <p><i class="fa-solid fa-user-shield"></i> Admin: <code>admin</code> / <code>admin123</code></p>
+                        <p><i class="fa-solid fa-user-tie"></i> Member: <code>member</code> / <code>member123</code></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= PORTAL SECTION (AUTHENTICATED) ================= -->
+        <section id="portal-section" class="app-section hidden">
+            <div class="portal-layout">
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                    <div class="sidebar-brand">
+                        <i class="fa-solid fa-rocket gradient-icon"></i>
+                        <span>HeroLeads</span>
+                    </div>
+
+                    <div class="user-profile-badge">
+                        <div class="avatar">
+                            <span id="user-avatar-initials">UA</span>
+                        </div>
+                        <div class="user-info">
+                            <h4 id="user-name">User Name</h4>
+                            <span id="user-role-badge" class="badge">Role</span>
+                        </div>
+                    </div>
+
+                    <nav class="sidebar-nav">
+                        <button class="nav-item active" data-tab="pipeline-tab">
+                            <i class="fa-solid fa-chart-kanban"></i> Pipeline Board
+                        </button>
+                        <button class="nav-item" data-tab="table-tab">
+                            <i class="fa-solid fa-list-check"></i> Leads Directory
+                        </button>
+                        <button class="nav-item admin-only" data-tab="users-tab">
+                            <i class="fa-solid fa-users-gear"></i> Manage Team
+                        </button>
+                    </nav>
+
+                    <div class="sidebar-footer">
+                        <button id="btn-logout" class="btn btn-danger btn-block">
+                            <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+                        </button>
+                    </div>
+                </aside>
+
+                <!-- Portal Main Content -->
+                <main class="portal-main">
+                    <!-- PIPELINE TAB -->
+                    <div id="pipeline-tab" class="tab-content">
+                        <div class="tab-header">
+                            <div>
+                                <h2>Leads Pipeline</h2>
+                                <p>Manage progression states of all prospective customers.</p>
+                            </div>
+                            <div class="header-actions">
+                                <button class="btn btn-secondary btn-refresh-leads">
+                                    <i class="fa-solid fa-rotate"></i> Sync
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Pipeline Kanban Board -->
+                        <div class="kanban-board">
+                            <!-- New Column -->
+                            <div class="kanban-column" data-status="new">
+                                <div class="column-header">
+                                    <span class="status-dot status-new"></span>
+                                    <h3>New Capture</h3>
+                                    <span class="card-count" id="count-new">0</span>
+                                </div>
+                                <div class="kanban-cards-container" id="cards-new">
+                                    <!-- Cards dynamically loaded -->
+                                </div>
+                            </div>
+
+                            <!-- Contacted Column -->
+                            <div class="kanban-column" data-status="contacted">
+                                <div class="column-header">
+                                    <span class="status-dot status-contacted"></span>
+                                    <h3>Contacted</h3>
+                                    <span class="card-count" id="count-contacted">0</span>
+                                </div>
+                                <div class="kanban-cards-container" id="cards-contacted">
+                                    <!-- Cards dynamically loaded -->
+                                </div>
+                            </div>
+
+                            <!-- In Progress Column -->
+                            <div class="kanban-column" data-status="in_progress">
+                                <div class="column-header">
+                                    <span class="status-dot status-in-progress"></span>
+                                    <h3>In Progress</h3>
+                                    <span class="card-count" id="count-in_progress">0</span>
+                                </div>
+                                <div class="kanban-cards-container" id="cards-in_progress">
+                                    <!-- Cards dynamically loaded -->
+                                </div>
+                            </div>
+
+                            <!-- Closed Won Column -->
+                            <div class="kanban-column" data-status="won">
+                                <div class="column-header">
+                                    <span class="status-dot status-won"></span>
+                                    <h3>Closed Won</h3>
+                                    <span class="card-count" id="count-won">0</span>
+                                </div>
+                                <div class="kanban-cards-container" id="cards-won">
+                                    <!-- Cards dynamically loaded -->
+                                </div>
+                            </div>
+
+                            <!-- Closed Lost Column -->
+                            <div class="kanban-column" data-status="lost">
+                                <div class="column-header">
+                                    <span class="status-dot status-lost"></span>
+                                    <h3>Closed Lost</h3>
+                                    <span class="card-count" id="count-lost">0</span>
+                                </div>
+                                <div class="kanban-cards-container" id="cards-lost">
+                                    <!-- Cards dynamically loaded -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DIRECTORY TABLE TAB -->
+                    <div id="table-tab" class="tab-content hidden">
+                        <div class="tab-header">
+                            <div>
+                                <h2>Leads Directory</h2>
+                                <p>Paginated query system across all lead records.</p>
+                            </div>
+                        </div>
+
+                        <!-- Filter Controls -->
+                        <div class="card glass-card filters-card">
+                            <div class="filters-grid">
+                                <div class="form-group">
+                                    <label for="filter-q">Search Query</label>
+                                    <div class="input-wrapper">
+                                        <i class="fa-solid fa-magnifying-glass"></i>
+                                        <input type="text" id="filter-q" placeholder="Search by name, email, company...">
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="filter-status">Status</label>
+                                    <select id="filter-status">
+                                        <option value="">All Statuses</option>
+                                        <option value="new">New</option>
+                                        <option value="contacted">Contacted</option>
+                                        <option value="in_progress">In Progress</option>
+                                        <option value="won">Closed Won</option>
+                                        <option value="lost">Closed Lost</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="filter-assignee">Assignee</label>
+                                    <select id="filter-assignee">
+                                        <option value="">All Team Members</option>
+                                        <option value="unassigned">Unassigned</option>
+                                        <!-- Dynamically populated -->
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="filter-actions">
+                                <button id="btn-reset-filters" class="btn btn-secondary">
+                                    <i class="fa-solid fa-filter-circle-xmark"></i> Clear Filters
+                                </button>
+                                <button id="btn-apply-filters" class="btn btn-primary">
+                                    <i class="fa-solid fa-filter"></i> Apply Query
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Leads Table Card -->
+                        <div class="card table-card">
+                            <div class="table-responsive">
+                                <table class="leads-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Lead Name</th>
+                                            <th>Company</th>
+                                            <th>Contact Info</th>
+                                            <th>Source</th>
+                                            <th>Status</th>
+                                            <th>Assigned To</th>
+                                            <th>Created Date</th>
+                                            <th class="actions-col">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="leads-table-body">
+                                        <!-- Dynamically generated rows -->
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Pagination controls -->
+                            <div class="pagination-footer">
+                                <span class="pagination-info" id="pagination-info-text">Showing 0 of 0 leads</span>
+                                <div class="pagination-controls">
+                                    <button id="btn-prev-page" class="btn btn-icon" disabled><i class="fa-solid fa-chevron-left"></i></button>
+                                    <span id="current-page-num" class="page-num">1</span>
+                                    <button id="btn-next-page" class="btn btn-icon" disabled><i class="fa-solid fa-chevron-right"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- USERS / TEAM MANAGEMENT TAB -->
+                    <div id="users-tab" class="tab-content hidden admin-only">
+                        <div class="tab-header">
+                            <div>
+                                <h2>Team Configuration</h2>
+                                <p>Manage platform roles and register new sales users.</p>
+                            </div>
+                        </div>
+
+                        <div class="users-view-grid">
+                            <!-- Team List -->
+                            <div class="card glass-card">
+                                <h3>Active Users</h3>
+                                <div class="table-responsive user-table-container">
+                                    <table class="leads-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Name</th>
+                                                <th>Username</th>
+                                                <th>System Role</th>
+                                                <th>Registered</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="users-table-body">
+                                            <!-- Dynamically populated -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Create User Form -->
+                            <div class="card glass-card">
+                                <h3>Register New User</h3>
+                                <p class="card-subtitle">Provide details to create a member or administrator account.</p>
+                                
+                                <form id="create-user-form">
+                                    <div class="form-group">
+                                        <label for="new-user-name">Full Name</label>
+                                        <div class="input-wrapper">
+                                            <i class="fa-regular fa-user"></i>
+                                            <input type="text" id="new-user-name" placeholder="John Sales" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="new-user-username">Username</label>
+                                        <div class="input-wrapper">
+                                            <i class="fa-solid fa-at"></i>
+                                            <input type="text" id="new-user-username" placeholder="john.sales" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="new-user-password">Initial Password</label>
+                                        <div class="input-wrapper">
+                                            <i class="fa-solid fa-key"></i>
+                                            <input type="password" id="new-user-password" placeholder="••••••••" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="new-user-role">Access Authorization Role</label>
+                                        <select id="new-user-role" required>
+                                            <option value="member">Member (Access assigned leads)</option>
+                                            <option value="admin">Admin (Full write, delete & configure)</option>
+                                        </select>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-primary btn-block">
+                                        <i class="fa-solid fa-user-plus"></i> Create User Account
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </section>
+
+        <!-- ================= DETAIL MODAL ================= -->
+        <div id="detail-modal" class="modal-overlay hidden">
+            <div class="modal-container glass-card">
+                <button class="modal-close-btn" id="btn-close-modal"><i class="fa-solid fa-xmark"></i></button>
+                
+                <div class="modal-header">
+                    <div>
+                        <span id="modal-source-badge" class="badge">Source</span>
+                        <h2 id="modal-lead-name">Lead Name</h2>
+                        <p id="modal-lead-company" class="modal-company-name">Company Name</p>
+                    </div>
+                    <div id="modal-actions" class="modal-header-actions">
+                        <!-- Dynamic Delete Button (Admin Only) -->
+                    </div>
+                </div>
+
+                <div class="modal-body-grid">
+                    <!-- Column 1: Details and Note Form -->
+                    <div class="modal-col-left">
+                        <div class="modal-meta-section">
+                            <h4>Lead Information</h4>
+                            <div class="meta-row">
+                                <span class="meta-label">Email:</span>
+                                <span id="modal-lead-email" class="meta-value">email@example.com</span>
+                            </div>
+                            <div class="meta-row">
+                                <span class="meta-label">Phone:</span>
+                                <span id="modal-lead-phone" class="meta-value">+1-000-0000</span>
+                            </div>
+                            <div class="meta-row">
+                                <span class="meta-label">Submitted:</span>
+                                <span id="modal-lead-created" class="meta-value">2026-07-24</span>
+                            </div>
+                            <div class="meta-row">
+                                <span class="meta-label">Last Updated:</span>
+                                <span id="modal-lead-updated" class="meta-value">2026-07-24</span>
+                            </div>
+                        </div>
+
+                        <!-- Assignments & Status Form -->
+                        <div class="modal-meta-section lead-control-panel">
+                            <h4>Lifecycle Controls</h4>
+                            <form id="modal-control-form">
+                                <div class="form-group">
+                                    <label for="modal-status-select">Lead Pipeline Stage</label>
+                                    <select id="modal-status-select">
+                                        <option value="new">New</option>
+                                        <option value="contacted">Contacted</option>
+                                        <option value="in_progress">In Progress</option>
+                                        <option value="won">Closed Won</option>
+                                        <option value="lost">Closed Lost</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="modal-assignee-select">Assigned Sales Engineer</label>
+                                    <select id="modal-assignee-select">
+                                        <option value="">Unassigned</option>
+                                        <!-- Dynamically loaded users -->
+                                    </select>
+                                </div>
+                                <button type="submit" id="btn-save-modal-controls" class="btn btn-primary btn-block">
+                                    <i class="fa-solid fa-floppy-disk"></i> Apply Status & Assignee
+                                </button>
+                            </form>
+                        </div>
+
+                        <!-- Add Note Form -->
+                        <div class="modal-meta-section note-submission-section">
+                            <h4>Add Activity Note</h4>
+                            <form id="modal-note-form">
+                                <div class="form-group">
+                                    <textarea id="modal-note-content" placeholder="Enter status log notes, negotiation details, or follow-up tasks..." rows="3" required></textarea>
+                                </div>
+                                <button type="submit" id="btn-submit-modal-note" class="btn btn-secondary btn-block">
+                                    <i class="fa-solid fa-comment-medical"></i> Add Note
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Timeline (Activities + Notes) -->
+                    <div class="modal-col-right">
+                        <div class="timeline-container">
+                            <div class="timeline-header-tabs">
+                                <button class="timeline-tab-btn active" data-timeline="notes-timeline">Notes & Comments</button>
+                                <button class="timeline-tab-btn" data-timeline="activity-timeline">Audit Activity Trail</button>
+                            </div>
+                            
+                            <!-- Notes Timeline -->
+                            <div id="notes-timeline" class="timeline-content-pane">
+                                <div class="timeline-trail" id="notes-trail-container">
+                                    <!-- Dynamic notes -->
+                                </div>
+                            </div>
+
+                            <!-- Activities Audit Trail -->
+                            <div id="activity-timeline" class="timeline-content-pane hidden">
+                                <div class="timeline-trail" id="activity-trail-container">
+                                    <!-- Dynamic activities -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= FOOTER ================= -->
+        <footer class="app-footer">
+            <p>Built for Digital Heroes Training Task &copy; 2026. All rights reserved.</p>
+            <p><a href="https://digitalheroesco.com" target="_blank" rel="noopener noreferrer" class="footer-link">Built for Digital Heroes Training Task</a></p>
+        </footer>
+
+    </div>
+
+    <!-- Frontend logic script -->
+    <script src="app.js"></script>
+</body>
+</html>
