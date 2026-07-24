@@ -27,9 +27,14 @@
                     <i class="fa-solid fa-rocket gradient-icon"></i>
                     <span>HeroLeads</span>
                 </div>
-                <button id="btn-goto-login" class="btn btn-secondary">
-                    <i class="fa-solid fa-right-to-bracket"></i> Team Portal
-                </button>
+                <div class="header-actions" style="display: flex; gap: 12px; align-items: center;">
+                    <a href="#report" class="btn btn-secondary">
+                        <i class="fa-solid fa-file-shield"></i> Architecture Report
+                    </a>
+                    <button id="btn-goto-login" class="btn btn-primary">
+                        <i class="fa-solid fa-right-to-bracket"></i> Team Portal
+                    </button>
+                </div>
             </header>
 
             <main class="public-container">
@@ -188,6 +193,9 @@
                         <button class="nav-item admin-only" data-tab="users-tab">
                             <i class="fa-solid fa-users-gear"></i> Manage Team
                         </button>
+                        <a href="#report" class="nav-report-link">
+                            <i class="fa-solid fa-file-shield"></i> Architecture Report
+                        </a>
                     </nav>
 
                     <div class="sidebar-footer">
@@ -547,6 +555,519 @@
                 </div>
             </div>
         </div>
+
+        <!-- ================= ARCHITECTURE REPORT SECTION ================= -->
+        <section id="report-section" class="app-section hidden">
+            <div class="report-layout animate-fade-in">
+                <!-- Report Header -->
+                <header class="report-header">
+                    <button id="btn-report-back" class="btn btn-secondary">
+                        <i class="fa-solid fa-arrow-left"></i> Back to Application
+                    </button>
+                    <div class="report-title-area">
+                        <span class="badge badge-accent">Task B Deliverables</span>
+                        <h2>Core Architecture & Refactoring Report</h2>
+                    </div>
+                </header>
+
+                <div class="report-container">
+                    <!-- Report Sidebar Navigation -->
+                    <aside class="report-sidebar">
+                        <button class="report-tab-btn active" data-report-tab="assessment">
+                            <i class="fa-solid fa-clipboard-check"></i> Codebase Assessment
+                        </button>
+                        <button class="report-tab-btn" data-report-tab="migration">
+                            <i class="fa-solid fa-route"></i> Phased Migration Plan
+                        </button>
+                        <button class="report-tab-btn" data-report-tab="refactor">
+                            <i class="fa-solid fa-code-compare"></i> Before/After Refactor
+                        </button>
+                        <button class="report-tab-btn" data-report-tab="standards">
+                            <i class="fa-solid fa-graduation-cap"></i> Standards & Adoption
+                        </button>
+                    </aside>
+
+                    <!-- Report Content Area -->
+                    <main class="report-content">
+                        
+                        <!-- TAB 1: CODEBASE ASSESSMENT -->
+                        <div id="report-tab-assessment" class="report-pane">
+                            <div class="pane-header">
+                                <h3>Codebase Architecture Assessment</h3>
+                                <p>Comprehensive assessment of security, stability, and structure of the legacy codebase.</p>
+                            </div>
+
+                            <!-- Score Card Widget -->
+                            <div class="card glass-card scorecard-card">
+                                <div class="scorecard-flex">
+                                    <div class="score-circle-wrapper">
+                                        <div class="score-circle">
+                                            <span class="score-value">32</span>
+                                            <span class="score-max">/100</span>
+                                        </div>
+                                        <span class="score-label label-danger">Highly Vulnerable</span>
+                                    </div>
+                                    <div class="scorecard-text">
+                                        <h4>Overall Health & Security Score</h4>
+                                        <p>The codebase exhibits multiple structural, architectural, and security issues that put operations and data integrity at serious risk. Immediate remedial action is recommended for critical items.</p>
+                                        <div class="scorecard-stats-grid">
+                                            <div class="stat-item"><span class="stat-num text-danger">2</span> <span class="stat-label">Critical Risks</span></div>
+                                            <div class="stat-item"><span class="stat-num text-warning">2</span> <span class="stat-label">High Risks</span></div>
+                                            <div class="stat-item"><span class="stat-num text-info">1</span> <span class="stat-label">Medium Risk</span></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Issues Accordion List -->
+                            <div class="issues-list">
+                                <!-- Issue 1 -->
+                                <div class="card issue-card border-danger">
+                                    <div class="issue-header">
+                                        <span class="badge badge-danger">Critical Risk</span>
+                                        <h4>1. Hardcoded Credentials & Secrets in Source Code</h4>
+                                    </div>
+                                    <div class="issue-body">
+                                        <p><strong>Vulnerability Description:</strong> The session signing token (<code>JWT_SECRET</code>) and SQLite database names are hardcoded in source control or configuration scripts, making credentials exposed to anybody accessing the code repository.</p>
+                                        <p class="risk-highlight"><i class="fa-solid fa-triangle-exclamation"></i> <strong>Risk of leaving as-is:</strong> If a developer uploads code to a public/private VCS repository (like GitHub), credentials will leak. Attackers can sign fake admin-level JWT tokens, gaining full database access and configuration rights.</p>
+                                        <div class="remediation-box">
+                                            <h5><i class="fa-solid fa-wrench"></i> Remediation:</h5>
+                                            <p>Extract all variables to a local, untracked <code>.env</code> file (added to <code>.gitignore</code>). Read configuration via Express through a unified <code>config.js</code> service that enforces schema boundaries using environment checkers on system boot.</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Issue 2 -->
+                                <div class="card issue-card border-danger">
+                                    <div class="issue-header">
+                                        <span class="badge badge-danger">Critical Risk</span>
+                                        <h4>2. Direct Database Operations Exposed to UI Frontend</h4>
+                                    </div>
+                                    <div class="issue-body">
+                                        <p><strong>Vulnerability Description:</strong> Direct database queries are sent or SQL credentials exposed to the browser client side, rather than communicating via structured secure backend API gateways.</p>
+                                        <p class="risk-highlight"><i class="fa-solid fa-triangle-exclamation"></i> <strong>Risk of leaving as-is:</strong> Allows malicious users to write raw SQLite queries in the browser console. They can delete tables (SQL injection), download all confidential client leads, or bypass authentication controls entirely.</p>
+                                        <div class="remediation-box">
+                                            <h5><i class="fa-solid fa-wrench"></i> Remediation:</h5>
+                                            <p>Completely remove any database hooks from the client code. Restrict client access to REST API routes behind authorization token validations managed entirely on the server.</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Issue 3 -->
+                                <div class="card issue-card border-warning">
+                                    <div class="issue-header">
+                                        <span class="badge badge-warning">High Risk</span>
+                                        <h4>3. Zero Automated Code Verification & Test Coverage</h4>
+                                    </div>
+                                    <div class="issue-body">
+                                        <p><strong>Vulnerability Description:</strong> The application lacks unit, integration, or performance tests. Code correctness is verified manually after edits, introducing high potential for human error.</p>
+                                        <p class="risk-highlight"><i class="fa-solid fa-triangle-exclamation"></i> <strong>Risk of leaving as-is:</strong> Extremely high risk of regressions. Developers will be afraid to make modifications, slowing product velocity. A minor change in SQLite querying could silently break leads capture in production, causing business disruption.</p>
+                                        <div class="remediation-box">
+                                            <h5><i class="fa-solid fa-wrench"></i> Remediation:</h5>
+                                            <p>Establish a Jest testing environment using mock databases (in-memory SQLite). Add integration tests running Supertest on API route endpoints, and enforce automated test checks on git commits and CI pipelines.</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Issue 4 -->
+                                <div class="card issue-card border-warning">
+                                    <div class="issue-header">
+                                        <span class="badge badge-warning">High Risk</span>
+                                        <h4>4. Bloated Route Handlers and Business Logic Coupling</h4>
+                                    </div>
+                                    <div class="issue-body">
+                                        <p><strong>Vulnerability Description:</strong> Express controllers execute SQL queries, handle authentication parsing, evaluate business permissions, write log activity timelines, and format errors inside a single callback.</p>
+                                        <p class="risk-highlight"><i class="fa-solid fa-triangle-exclamation"></i> <strong>Risk of leaving as-is:</strong> Makes unit-testing specific business decisions impossible without starting a network listener and database connection. Increases duplicate queries and boilerplate code, leading to bloated, unmaintainable source files.</p>
+                                        <div class="remediation-box">
+                                            <h5><i class="fa-solid fa-wrench"></i> Remediation:</h5>
+                                            <p>Refactor routes using clean architecture: thin routing controllers, a service layer implementing business policies (such as role rules and audit logs), and a repository layer wrapping SQL queries.</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Issue 5 -->
+                                <div class="card issue-card border-info">
+                                    <div class="issue-header">
+                                        <span class="badge badge-info">Medium Risk</span>
+                                        <h4>5. Lack of Request Validation Schemas & Error Middleware</h4>
+                                    </div>
+                                    <div class="issue-body">
+                                        <p><strong>Vulnerability Description:</strong> Payload variables are checked manually via simple `if (!email)` tests. If data fails, the server sends manual errors or throws unhandled exceptions, crashing the process.</p>
+                                        <p class="risk-highlight"><i class="fa-solid fa-triangle-exclamation"></i> <strong>Risk of leaving as-is:</strong> Corrupt data (malformed emails, excessively long strings, invalid types) can enter the SQLite database, causing UI crashes. Uncaught SQL errors can leak directory file paths or system information to the client in stack traces.</p>
+                                        <div class="remediation-box">
+                                            <h5><i class="fa-solid fa-wrench"></i> Remediation:</h5>
+                                            <p>Introduce middleware schema validation engines (e.g. Zod or Joi) to drop malformed data early. Add a centralized Express error interceptor to hide stack traces and return clean, standardized error responses.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TAB 2: PHASED MIGRATION PLAN -->
+                        <div id="report-tab-migration" class="report-pane hidden">
+                            <div class="pane-header">
+                                <h3>Phased Migration Roadmap</h3>
+                                <p>A structured, zero-downtime roadmap to refactor the platform incrementally without disrupting active customers.</p>
+                            </div>
+
+                            <div class="roadmap-timeline">
+                                <!-- Milestone 1 -->
+                                <div class="roadmap-item animate-slide-left">
+                                    <div class="roadmap-badge badge-active">Week 1</div>
+                                    <div class="card glass-card roadmap-card">
+                                        <h4>Phase 1: Secure Configuration & Test Scaffolding</h4>
+                                        <p class="roadmap-summary">Secure credentials, establish a local test harness, and extract the database layers.</p>
+                                        
+                                        <div class="roadmap-details">
+                                            <div class="detail-section">
+                                                <h5><i class="fa-solid fa-box-open"></i> Key Deliverables:</h5>
+                                                <ul>
+                                                    <li>Extract <code>JWT_SECRET</code> and DB configuration into local <code>.env</code> file.</li>
+                                                    <li>Initialize <strong>Jest</strong> and <strong>Supertest</strong> running test suites against an in-memory SQLite backend.</li>
+                                                    <li>Move sqlite3 query executor hooks into a dedicated <code>db.js</code> module.</li>
+                                                </ul>
+                                            </div>
+                                            
+                                            <div class="detail-section">
+                                                <h5><i class="fa-solid fa-shield-halved"></i> Risks Mitigated:</h5>
+                                                <p>Eliminates active API credential leakage. Prevents regression errors during subsequent refactor stages by introducing a safety net of integration tests.</p>
+                                            </div>
+                                            
+                                            <div class="detail-section">
+                                                <h5><i class="fa-solid fa-circle-check"></i> Verification:</h5>
+                                                <p>VCS scan shows zero hardcoded keys. <code>npm run test</code> runs successfully with mocking.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Milestone 2 -->
+                                <div class="roadmap-item animate-slide-left" style="animation-delay: 0.1s;">
+                                    <div class="roadmap-badge badge-pending">Month 1</div>
+                                    <div class="card glass-card roadmap-card">
+                                        <h4>Phase 2: Architectural Decoupling & Validation Middleware</h4>
+                                        <p class="roadmap-summary">Decouple Express routes from business policies and secure incoming API payloads.</p>
+                                        
+                                        <div class="roadmap-details">
+                                            <div class="detail-section">
+                                                <h5><i class="fa-solid fa-box-open"></i> Key Deliverables:</h5>
+                                                <ul>
+                                                    <li>Implement a schema validator middleware (Zod) on all payload endpoints.</li>
+                                                    <li>Introduce repository classes to encapsulate SQLite queries.</li>
+                                                    <li>Create business Service classes to handle permissions, pipeline flows, and audit trail logs.</li>
+                                                    <li>Establish a centralized error-handling express middleware.</li>
+                                                </ul>
+                                            </div>
+                                            
+                                            <div class="detail-section">
+                                                <h5><i class="fa-solid fa-shield-halved"></i> Risks Mitigated:</h5>
+                                                <p>Stops data corruption by catching invalid inputs early. Separates route controllers from business policies, enabling precise unit-testing of business rules.</p>
+                                            </div>
+                                            
+                                            <div class="detail-section">
+                                                <h5><i class="fa-solid fa-circle-check"></i> Verification:</h5>
+                                                <p>Unit test coverage hits 75%+. Express routes become lightweight functions (less than 15 lines of code each).</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Milestone 3 -->
+                                <div class="roadmap-item animate-slide-left" style="animation-delay: 0.2s;">
+                                    <div class="roadmap-badge badge-pending">Quarter 1</div>
+                                    <div class="card glass-card roadmap-card">
+                                        <h4>Phase 3: Schema Migrations & Production Hardening</h4>
+                                        <p class="roadmap-summary">Enforce DB structure management, set up monitoring, and train developers on standard patterns.</p>
+                                        
+                                        <div class="roadmap-details">
+                                            <div class="detail-section">
+                                                <h5><i class="fa-solid fa-box-open"></i> Key Deliverables:</h5>
+                                                <ul>
+                                                    <li>Adopt a migrations framework (like Knex or Prisma) to track database schema versions.</li>
+                                                    <li>Configure application logs via a structured JSON logging tool (e.g. Winston).</li>
+                                                    <li>Set up APM error alerting (e.g. Sentry) to detect API problems in real-time.</li>
+                                                    <li>Conduct team workshops to document project guidelines and clean-code principles.</li>
+                                                </ul>
+                                            </div>
+                                            
+                                            <div class="detail-section">
+                                                <h5><i class="fa-solid fa-shield-halved"></i> Risks Mitigated:</h5>
+                                                <p>Eliminates SQL schema drifts between production and developer machines. Increases real-time visibility into application errors for faster recovery times.</p>
+                                            </div>
+                                            
+                                            <div class="detail-section">
+                                                <h5><i class="fa-solid fa-circle-check"></i> Verification:</h5>
+                                                <p>Mock DB migrates on test starts. Automated error alerts trigger warnings when errors bypass the server.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TAB 3: BEFORE/AFTER REFACTOR SHOWCASE -->
+                        <div id="report-tab-refactor" class="report-pane hidden">
+                            <div class="pane-header">
+                                <h3>Enterprise Refactoring Demonstration</h3>
+                                <p>A comparison showing how a bloated Express controller is refactored into a modular, secure, and fully testable architecture.</p>
+                            </div>
+
+                            <!-- Code Toggle Bar -->
+                            <div class="code-toggle-bar">
+                                <button id="btn-show-code-before" class="code-toggle-btn active">
+                                    <i class="fa-solid fa-bug text-danger"></i> Bloated Legacy Route (Before)
+                                </button>
+                                <button id="btn-show-code-after" class="code-toggle-btn">
+                                    <i class="fa-solid fa-shield-halved text-success"></i> Clean Layered Architecture (After)
+                                </button>
+                            </div>
+
+                            <!-- CODE BEFORE CODE BLOCK -->
+                            <div id="code-block-before" class="code-viewer-container animate-fade-in">
+                                <div class="code-editor-header">
+                                    <span class="file-name"><i class="fa-brands fa-node-js"></i> server.js (Legacy Route Handler)</span>
+                                </div>
+                                <pre class="code-pre"><code><span class="c-comment">// Bloated, single handler doing authentication, routing, queries, role permissions, logging and response formatting.</span>
+<span class="c-keyword">app</span>.<span class="c-function">patch</span>(<span class="c-string">'/api/leads/:id'</span>, <span class="c-keyword">async</span> (req, res) =&gt; {
+    <span class="c-keyword">const</span> token = req.headers[<span class="c-string">'authorization'</span>]?.split(<span class="c-string">' '</span>)[<span class="c-number">1</span>];
+    <span class="c-keyword">if</span> (!token) <span class="c-keyword">return</span> res.status(<span class="c-number">401</span>).json({ error: <span class="c-string">'No token'</span> });
+    
+    <span class="c-keyword">try</span> {
+        <span class="c-keyword">const</span> user = jwt.verify(token, <span class="c-string">'super_secret_digital_heroes_key'</span>); <span class="c-comment">// Hardcoded Secret!</span>
+        <span class="c-keyword">const</span> { status, assigned_to } = req.body;
+        
+        <span class="c-comment">// Manual Validation inline</span>
+        <span class="c-keyword">if</span> (status &amp;&amp; ![<span class="c-string">'new'</span>, <span class="c-string">'contacted'</span>, <span class="c-string">'in_progress'</span>].includes(status)) {
+            <span class="c-keyword">return</span> res.status(<span class="c-number">400</span>).json({ error: <span class="c-string">'Bad status'</span> });
+        }
+        
+        <span class="c-comment">// Direct SQLite Queries embedded in routing</span>
+        db.get(<span class="c-string">'SELECT * FROM leads WHERE id = ?'</span>, [req.params.id], <span class="c-keyword">async</span> (err, lead) =&gt; {
+            <span class="c-keyword">if</span> (!lead) <span class="c-keyword">return</span> res.status(<span class="c-number">404</span>).json({ error: <span class="c-string">'Lead not found'</span> });
+            
+            <span class="c-comment">// Complex Role Validation inline</span>
+            <span class="c-keyword">if</span> (user.role === <span class="c-string">'member'</span>) {
+                <span class="c-keyword">if</span> (lead.assigned_to !== user.id &amp;&amp; assigned_to !== user.id) {
+                    <span class="c-keyword">return</span> res.status(<span class="c-number">403</span>).json({ error: <span class="c-string">'Forbidden'</span> });
+                }
+            }
+            
+            <span class="c-comment">// Writing Database Queries manually</span>
+            db.run(<span class="c-string">'UPDATE leads SET status = ?, assigned_to = ? WHERE id = ?'</span>, 
+                [status || lead.status, assigned_to || lead.assigned_to, lead.id], 
+                <span class="c-keyword">async</span> (err) =&gt; {
+                    <span class="c-keyword">if</span> (err) <span class="c-keyword">return</span> res.status(<span class="c-number">500</span>).json({ error: err.message });
+                    
+                    <span class="c-comment">// Manual Audit Log writing</span>
+                    db.run(<span class="c-string">'INSERT INTO activities (lead_id, user_id, action_type) VALUES (?, ?, ?)'</span>,
+                        [lead.id, user.id, <span class="c-string">'status_update'</span>]);
+                    
+                    <span class="c-comment">// Fetching fresh state manually</span>
+                    db.get(<span class="c-string">'SELECT * FROM leads WHERE id = ?'</span>, [lead.id], (err, updated) =&gt; {
+                        res.status(<span class="c-number">200</span>).json(updated);
+                    });
+            });
+        });
+    } <span class="c-keyword">catch</span> (err) {
+        res.status(<span class="c-number">500</span>).json({ error: err.message });
+    }
+});</code></pre>
+                            </div>
+
+                            <!-- CODE AFTER CODE BLOCK -->
+                            <div id="code-block-after" class="code-viewer-container hidden animate-fade-in">
+                                <div class="carousel" style="display: block;">
+                                    <div class="code-editor-header" style="border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; padding: 8px 16px;">
+                                        <span class="file-name"><i class="fa-brands fa-node-js"></i> Clean Enterprise Architecture Code Components</span>
+                                        <span style="font-size: 0.8rem; color: var(--text-muted);"><i class="fa-solid fa-code"></i> Structured Layers</span>
+                                    </div>
+                                    <div style="background-color: var(--bg-surface-solid); padding: 16px; font-family: monospace; font-size: 0.85rem; max-height: 480px; overflow-y: auto; line-height: 1.5; color: #e2e8f0;">
+                                        <p style="color: var(--text-dim); margin-bottom: 10px;">// 1. INPUT VALIDATION MIDDLEWARE</p>
+                                        <span class="c-keyword">const</span> LeadUpdateSchema = z.object({
+                                            status: z.enum([<span class="c-string">'new'</span>, <span class="c-string">'contacted'</span>, <span class="c-string">'in_progress'</span>, <span class="c-string">'won'</span>, <span class="c-string">'lost'</span>]).optional(),
+                                            assigned_to: z.number().nullable().optional()
+                                        });
+
+                                        <p style="color: var(--text-dim); margin: 15px 0 10px 0;">// 2. CONTROLLER LAYER: Sanitizes HTTP protocol boundaries</p>
+                                        <span class="c-keyword">class</span> <span class="c-class">LeadController</span> {
+                                            <span class="c-keyword">async</span> <span class="c-function">updateLead</span>(req, res, next) {
+                                                <span class="c-keyword">try</span> {
+                                                    <span class="c-keyword">const</span> payload = LeadUpdateSchema.parse(req.body);
+                                                    <span class="c-keyword">const</span> updatedLead = <span class="c-keyword">await</span> LeadService.update(req.params.id, payload, req.user);
+                                                    <span class="c-keyword">return</span> res.status(<span class="c-number">200</span>).json(updatedLead);
+                                                } <span class="c-keyword">catch</span> (err) {
+                                                    next(err); <span class="c-comment">// Delegate to global error handler</span>
+                                                }
+                                            }
+                                        }
+
+                                        <p style="color: var(--text-dim); margin: 15px 0 10px 0;">// 3. SERVICE LAYER: Implements authorization checks and transactional steps</p>
+                                        <span class="c-keyword">class</span> <span class="c-class">LeadService</span> {
+                                            <span class="c-keyword">async</span> <span class="c-function">update</span>(leadId, payload, currentUser) {
+                                                <span class="c-keyword">const</span> lead = <span class="c-keyword">await</span> LeadRepository.findById(leadId);
+                                                <span class="c-keyword">if</span> (!lead) <span class="c-keyword">throw new</span> <span class="c-class">NotFoundError</span>(<span class="c-string">'Lead not found'</span>);
+
+                                                <span class="c-comment">// Business policy validation isolated and unit-testable</span>
+                                                <span class="c-keyword">if</span> (currentUser.role === <span class="c-string">'member'</span>) {
+                                                    <span class="c-keyword">const</span> isAssignedToMe = lead.assigned_to === currentUser.id;
+                                                    <span class="c-keyword">const</span> isClaimingSelf = !lead.assigned_to &amp;&amp; payload.assigned_to === currentUser.id;
+                                                    <span class="c-keyword">if</span> (!isAssignedToMe &amp;&amp; !isClaimingSelf) {
+                                                        <span class="c-keyword">throw new</span> <span class="c-class">ForbiddenError</span>(<span class="c-string">'Not authorized to update this lead'</span>);
+                                                    }
+                                                }
+
+                                                <span class="c-comment">// Database Transaction</span>
+                                                <span class="c-keyword">return await</span> db.transaction(<span class="c-keyword">async</span> (trx) =&gt; {
+                                                    <span class="c-keyword">await</span> LeadRepository.update(leadId, payload, trx);
+                                                    <span class="c-keyword">await</span> ActivityRepository.create({
+                                                        lead_id: leadId,
+                                                        user_id: currentUser.id,
+                                                        action_type: <span class="c-string">'lead_update'</span>
+                                                    }, trx);
+                                                    <span class="c-keyword">return await</span> LeadRepository.findById(leadId, trx);
+                                                });
+                                            }
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Explanation Grid -->
+                            <div class="refactor-benefits-grid">
+                                <div class="benefit-card">
+                                    <i class="fa-solid fa-shield-halved text-success"></i>
+                                    <h4>Decoupled Business Policies</h4>
+                                    <p>Authorization rules are completely separated from Express routing, enabling developers to test permissions under unit conditions with mock parameters without firing HTTP headers.</p>
+                                </div>
+                                <div class="benefit-card">
+                                    <i class="fa-solid fa-vial text-info"></i>
+                                    <h4>Full Mock Testability</h4>
+                                    <p>Database calls are delegated to Repository wrappers, meaning we can mock database layers during testing. Test suites will run in milliseconds using in-memory databases.</p>
+                                </div>
+                                <div class="benefit-card">
+                                    <i class="fa-solid fa-arrows-spin text-accent"></i>
+                                    <h4>Transactional Safety</h4>
+                                    <p>Updates and audit log tracking are bundled inside a database transaction. If logging fails, database operations roll back, preventing orphan logs or corrupted records.</p>
+                                </div>
+                                <div class="benefit-card">
+                                    <i class="fa-solid fa-bug-slash text-warning"></i>
+                                    <h4>Centralized Error Boundary</h4>
+                                    <p>Payload problems are captured early by validation schemas, and database exceptions bubble up to an Express error handler. The application handles issues without risk of process crashes.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TAB 4: STANDARDS & ADOPTION PLAYBOOK -->
+                        <div id="report-tab-standards" class="report-pane hidden">
+                            <div class="pane-header">
+                                <h3>Engineering Standards & Team Playbook</h3>
+                                <p>Defined standards to elevate development quality and a playbook to drive alignment with resistant developers.</p>
+                            </div>
+
+                            <div class="standards-grid">
+                                <!-- Standards list -->
+                                <div class="card glass-card">
+                                    <h4>Introduced Engineering Standards</h4>
+                                    <ul class="standards-list-items">
+                                        <li>
+                                            <i class="fa-solid fa-layer-group text-accent"></i>
+                                            <div>
+                                                <strong>Strict Code Separation:</strong> Route files should only handle endpoints and HTTP codes. Business policies must remain in Services, and raw SQLite queries in Repositories.
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-user-lock text-success"></i>
+                                            <div>
+                                                <strong>Zero Secret Storage in Code:</strong> API keys, SQLite filenames, and encryption parameters must be stored in <code>.env</code> file. Check-in configs will scan for tokens.
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-spell-check text-info"></i>
+                                            <div>
+                                                <strong>Payload Verification Middleware:</strong> All POST and PATCH endpoints must define schema schemas (using Joi/Zod) to intercept invalid database operations.
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-gauge-high text-warning"></i>
+                                            <div>
+                                                <strong>Mandatory Verification Gates:</strong> Core business processes must maintain 80%+ unit coverage. Integration tests must verify API roles before code is merged.
+                                            </div>
+                                        </li>
+                                        <li>
+                                            <i class="fa-solid fa-code-commit text-danger"></i>
+                                            <div>
+                                                <strong>Clean Code Pre-Commit Hooks:</strong> Commit processes execute automated ESLint and Prettier formatters, preventing formatting debates during pull reviews.
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <!-- Interactive Simulator Widget -->
+                                <div class="card glass-card adoption-simulator-card">
+                                    <h4>Interactive Team Adoption Playbook</h4>
+                                    <p class="card-subtitle">Select engineering initiatives below to simulate organizational adoption outcomes.</p>
+                                    
+                                    <div class="simulator-controls">
+                                        <label class="sim-checkbox-label">
+                                            <input type="checkbox" class="sim-checkbox" id="opt-husky" checked>
+                                            <span>Automate Pre-commit Linting (Git Hooks / ESLint)</span>
+                                        </label>
+                                        <label class="sim-checkbox-label">
+                                            <input type="checkbox" class="sim-checkbox" id="opt-boilerplate">
+                                            <span>Provide Code Generators & Scaffolding Scripts</span>
+                                        </label>
+                                        <label class="sim-checkbox-label">
+                                            <input type="checkbox" class="sim-checkbox" id="opt-ci">
+                                            <span>Enforce CI Pipeline Coverage Gates (Jest)</span>
+                                        </label>
+                                        <label class="sim-checkbox-label">
+                                            <input type="checkbox" class="sim-checkbox" id="opt-pair">
+                                            <span>Conduct Weekly Paired Refactoring Sessions</span>
+                                        </label>
+                                        <label class="sim-checkbox-label">
+                                            <input type="checkbox" class="sim-checkbox" id="opt-boyscout">
+                                            <span>Apply 'Boy Scout Rule' (Incremental Legacy Refactoring)</span>
+                                        </label>
+                                    </div>
+
+                                    <!-- Simulator Results -->
+                                    <div class="simulator-results">
+                                        <div class="sim-stat">
+                                            <div class="sim-stat-header">
+                                                <span>Team Adoption Progress:</span>
+                                                <strong id="sim-score">20%</strong>
+                                            </div>
+                                            <div class="sim-progress-bar"><div class="sim-progress-fill bg-success" id="fill-score" style="width: 20%;"></div></div>
+                                        </div>
+
+                                        <div class="sim-stat">
+                                            <div class="sim-stat-header">
+                                                <span>Developer Resistance:</span>
+                                                <strong id="sim-resistance">85%</strong>
+                                            </div>
+                                            <div class="sim-progress-bar"><div class="sim-progress-fill bg-danger" id="fill-resistance" style="width: 85%;"></div></div>
+                                        </div>
+
+                                        <div class="sim-stat">
+                                            <div class="sim-stat-header">
+                                                <span>Codebase Quality Index:</span>
+                                                <strong id="sim-quality">35%</strong>
+                                            </div>
+                                            <div class="sim-progress-bar"><div class="sim-progress-fill bg-info" id="fill-quality" style="width: 35%;"></div></div>
+                                        </div>
+
+                                        <div class="simulator-feedback" id="sim-feedback-message">
+                                            Enable more strategies to increase team adoption and decrease developer friction.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </main>
+                </div>
+            </div>
+        </section>
 
         <!-- ================= FOOTER ================= -->
         <footer class="app-footer">

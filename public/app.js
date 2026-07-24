@@ -133,6 +133,10 @@ async function handleRoute() {
         
         setupWorkspace();
         document.getElementById('portal-section').classList.remove('hidden');
+    } else if (hash === '#report') {
+        // Architecture Report section routing
+        document.getElementById('report-section').classList.remove('hidden');
+        initReportView();
     } else {
         // Default: public landing form
         document.getElementById('public-section').classList.remove('hidden');
@@ -871,6 +875,138 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
     
+    // Initialize report event listeners
+    setupReportEvents();
+    
     // Init Single Page App router
     initRouter();
 });
+
+// ==========================================================================
+// ARCHITECTURE REPORT MODULE
+// ==========================================================================
+let reportEventsAttached = false;
+
+function setupReportEvents() {
+    if (reportEventsAttached) return;
+    
+    // Back button behavior
+    document.getElementById('btn-report-back').addEventListener('click', () => {
+        if (state.token) {
+            window.location.hash = '#portal';
+        } else {
+            window.location.hash = '#home';
+        }
+    });
+    
+    // Inner Tab-switching within report
+    document.querySelectorAll('.report-sidebar .report-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.report-sidebar .report-tab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            
+            const targetPaneId = `report-tab-${btn.dataset.reportTab}`;
+            document.querySelectorAll('.report-content .report-pane').forEach(pane => {
+                if (pane.id === targetPaneId) {
+                    pane.classList.remove('hidden');
+                } else {
+                    pane.classList.add('hidden');
+                }
+            });
+        });
+    });
+    
+    // Code Before/After Showcase toggle
+    document.getElementById('btn-show-code-before').addEventListener('click', () => {
+        document.getElementById('btn-show-code-before').classList.add('active');
+        document.getElementById('btn-show-code-after').classList.remove('active');
+        
+        document.getElementById('code-block-before').classList.remove('hidden');
+        document.getElementById('code-block-after').classList.add('hidden');
+    });
+    
+    document.getElementById('btn-show-code-after').addEventListener('click', () => {
+        document.getElementById('btn-show-code-before').classList.remove('active');
+        document.getElementById('btn-show-code-after').classList.add('active');
+        
+        document.getElementById('code-block-before').classList.add('hidden');
+        document.getElementById('code-block-after').classList.remove('hidden');
+    });
+    
+    // Simulator checkboxes listener
+    document.querySelectorAll('.sim-checkbox').forEach(chk => {
+        chk.addEventListener('change', updateAdoptionSimulator);
+    });
+    
+    reportEventsAttached = true;
+}
+
+function initReportView() {
+    setupReportEvents();
+    updateAdoptionSimulator();
+}
+
+function updateAdoptionSimulator() {
+    const husky = document.getElementById('opt-husky').checked;
+    const boilerplate = document.getElementById('opt-boilerplate').checked;
+    const ci = document.getElementById('opt-ci').checked;
+    const pair = document.getElementById('opt-pair').checked;
+    const boyscout = document.getElementById('opt-boyscout').checked;
+    
+    let score = 0;
+    let resistance = 90;
+    let quality = 35;
+    let feedback = "";
+    
+    if (husky) {
+        score += 15;
+        resistance -= 10;
+        quality += 10;
+    }
+    if (boilerplate) {
+        score += 20;
+        resistance -= 20;
+        quality += 10;
+    }
+    if (ci) {
+        score += 25;
+        resistance += 5;
+        quality += 25;
+    }
+    if (pair) {
+        score += 20;
+        resistance -= 25;
+        quality += 15;
+    }
+    if (boyscout) {
+        score += 20;
+        resistance -= 15;
+        quality += 15;
+    }
+    
+    score = Math.min(100, Math.max(0, score));
+    resistance = Math.min(100, Math.max(0, resistance));
+    quality = Math.min(100, Math.max(0, quality));
+    
+    const checkedCount = [husky, boilerplate, ci, pair, boyscout].filter(Boolean).length;
+    if (checkedCount === 0) {
+        feedback = "No adoption initiatives are active. The team is highly resistant, and codebase health will deteriorate over time.";
+    } else if (checkedCount <= 2) {
+        feedback = "Good start, but insufficient. Implementing automated linting or templates without CI gates or pairing will lead to inconsistent standard enforcement.";
+    } else if (checkedCount <= 4) {
+        feedback = "Strong progress! You're combining tools with cultural changes (pairing/boy-scouting). The team's resistance is dropping, and quality is rising steadily.";
+    } else {
+        feedback = "Outstanding! Enforcing CI checks, providing generators to reduce friction, pairing, and taking an incremental boy-scout approach achieves 100% adoption and minimum friction.";
+    }
+    
+    document.getElementById('sim-score').innerText = `${score}%`;
+    document.getElementById('fill-score').style.width = `${score}%`;
+    
+    document.getElementById('sim-resistance').innerText = `${resistance}%`;
+    document.getElementById('fill-resistance').style.width = `${resistance}%`;
+    
+    document.getElementById('sim-quality').innerText = `${quality}%`;
+    document.getElementById('fill-quality').style.width = `${quality}%`;
+    
+    document.getElementById('sim-feedback-message').innerText = feedback;
+}
